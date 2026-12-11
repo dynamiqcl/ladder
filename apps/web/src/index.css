@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+ * Ladder · sistema visual
+ * - Azul de parada (tinta): estructura y texto.
+ * - Rojo carro: solo acciones principales y alertas.
+ * - Bronce: distinciones (cargos), como los bronces del casco.
+ * - Barlow Condensed: rotulación de carros y pizarras de cuartel; Barlow para lectura.
+ */
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-cond: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+
+  --color-papel: #f4f5f7;
+  --color-blanco: #ffffff;
+  --color-tinta: #14213d;
+  --color-tinta-suave: #4b5565;
+  --color-tinta-tenue: #7a8494;
+  --color-linea: #dce0e6;
+  --color-rojo: #c8102e;
+  --color-rojo-oscuro: #9f0c24;
+  --color-bronce: #9a7642;
+  --color-bronce-claro: #f3ecdf;
+
+  --color-presente: #2f7d4f;
+  --color-atrasado: #b7791f;
+  --color-justificado: #4a6fa5;
+  --color-ausente: #b3261e;
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-rojo);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

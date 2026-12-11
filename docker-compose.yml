@@ -1,0 +1,32 @@
+# Infraestructura local de Ladder.
+# Cada servicio reemplaza a uno de AWS durante el desarrollo:
+#   postgres -> Amazon Aurora PostgreSQL (Serverless v2)
+#   mailpit  -> Amazon SES (correo saliente)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ladder-postgres
+    environment:
+      POSTGRES_USER: ladder_owner
+      POSTGRES_PASSWORD: ladder_owner_dev
+      POSTGRES_DB: ladder
+    ports:
+      - "5432:5432"
+    volumes:
+      - ladder-pgdata:/var/lib/postgresql/data
+      - ./infra/local/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ladder_owner -d ladder"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: ladder-mailpit
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # Interfaz web para ver los correos enviados
+
+volumes:
+  ladder-pgdata:

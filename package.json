@@ -1,0 +1,30 @@
+{
+  "name": "ladder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ladder: plataforma de gestión para compañías y cuerpos de bomberos.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "build:shared": "npm run build -w @ladder/shared",
+    "db:migrate": "npm run build:shared && npm run db:migrate -w @ladder/api",
+    "db:seed": "npm run build:shared && npm run db:seed -w @ladder/api",
+    "db:reset": "npm run build:shared && npm run db:reset -w @ladder/api",
+    "dev:api": "npm run build:shared && npm run dev -w @ladder/api",
+    "dev:web": "npm run dev -w @ladder/web",
+    "build": "npm run build -w @ladder/shared && npm run build -w @ladder/api && npm run build -w @ladder/web",
+    "test": "npm run build:shared && npm run test -w @ladder/shared && npm run test -w @ladder/api",
+    "typecheck": "npm run build:shared && npm run typecheck -w @ladder/api && npm run typecheck -w @ladder/web"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
